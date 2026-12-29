@@ -1,0 +1,27 @@
+# Dieses Repo ist öffentlich: Trainings- und Körperdaten gehören nie hinein
+backup/
+privat/
+*.jsonl
+trainingslog-backup-*.json
+CLAUDE.local.md
+
+# Zugangsdaten
+.env*
+*.pem
+*.key
+
+# Gebautes: python3 -I tools/build.py
+/index.html
+
+# Zwischenstände, installierte Pakete
+__pycache__/
+*.pyc
+node_modules/
+venv/
+.venv/
+*.exr
+*.blend
+*.npy
+*.npz
+*.log
+.DS_Store

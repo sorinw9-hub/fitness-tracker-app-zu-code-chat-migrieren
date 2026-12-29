@@ -1,0 +1,43 @@
+/* ---------- Pace je Einheit: Zielfoto. Grund, Läufer und Lineal zeichnet 78-zielfoto.js auf ein Canvas, darüber Liste, Teilung und Schieber ---------- */
+.zf{position:relative;isolation:isolate;container:zf/inline-size;margin-bottom:16px;border-radius:28px;overflow:hidden;overflow:clip;background:#0e1115;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.10),0 18px 40px -22px rgb(0 0 0/.5)}
+.zf-h{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 16px 8px 24px;pointer-events:none}
+.zf-h h2{margin:0;font:900 clamp(23px,2.5vw,30px)/1.08 var(--f);font-stretch:120%;letter-spacing:-.035em;color:#fff;text-shadow:0 1px 10px rgb(2 6 12/.5)}
+.zf-h p{margin:7px 0 0;max-width:52ch;font:560 14.5px/1.35 var(--f);color:#fff;text-shadow:0 1px 5px rgb(2 6 12/.75)}
+.zf-u{display:flex;gap:10px;align-items:center;flex:none;pointer-events:auto}
+.page .zf .seg{background:rgb(8 12 18/.60)}.zf .seg button{color:rgb(255 255 255/.90)}.zf .seg button[aria-pressed=true]{color:#14171c}.page .zf .seg .thumb,.page .zf .seg:not(:has(.thumb)) button[aria-pressed=true]{background:#f4f2ec;box-shadow:0 1px 4px rgb(0 0 0/.4)}
+.page .zf .tgl{margin:0;background:rgb(8 12 18/.60);color:#fff}.zf :is(.tgl,.seg button,.zf-b):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.zf-f{position:relative;height:512px;min-height:0;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.zf-c{position:absolute;inset:0;width:100%;height:100%;color:var(--tc)}
+.zf-sl{position:absolute;z-index:2;left:-1px;top:0;width:2px;background:#fff;box-shadow:0 0 14px 4px rgb(255 238 204/.8),0 0 60px 16px rgb(255 226 170/.34);pointer-events:none}.zf-sl[hidden]{display:none}
+/* Ergebnisliste: je Bahn eine Zeile */
+.zf-l{position:absolute;z-index:1;left:0;top:0;bottom:0;margin:0;padding:0;list-style:none;background:linear-gradient(90deg,rgb(6 9 14/.66),rgb(6 9 14/.42) 62%,transparent);pointer-events:none;-webkit-mask:linear-gradient(transparent 26%,#000 40%);mask:linear-gradient(transparent 26%,#000 40%);bottom:48px}
+.zf-l li{position:absolute;left:8px;translate:0 -50%}
+.zf-l button{position:relative;display:flex;align-items:center;gap:8px;height:27px;padding:0 10px;border:0;border-radius:14px;background:none;color:#fff;font:620 14.5px/1 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;pointer-events:auto;text-shadow:0 1px 3px rgb(0 0 0/.8);transition:background .2s,color .2s}
+.zf-l button::after{content:"";position:absolute;inset:-2px -8px}.zf-l time{min-width:45px}.zf-l b{font-weight:860;font-stretch:110%;letter-spacing:-.02em;min-width:36px;text-align:right}
+.zf-l i,.zf-x i{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff0b8,#eab32c 46%,#9a6a0c);box-shadow:0 0 0 1px rgb(0 0 0/.35)}
+.zf-l li.an button{background:#f4f2ec;color:#14171c;text-shadow:none;box-shadow:0 2px 8px rgb(0 0 0/.4)}.zf-l button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+/* Teilung auf dem Lineal */
+.zf-m{position:absolute;left:0;right:0;bottom:0;pointer-events:none;font:780 14.5px/1 var(--f);font-stretch:106%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#101318;text-shadow:0 1px 0 rgb(255 255 255/var(--gl,.6))}
+.zf-m span{position:absolute;bottom:9px;translate:-50% 0}.zf-m em{position:absolute;left:18px;bottom:10px;font:680 13.5px/1 var(--f);font-style:normal}
+/* Schieber: Glas mit roter Haarlinie, Stahlgriff */
+.zf-g{position:absolute;z-index:3;left:0;top:var(--o);bottom:0;width:0;outline:none;touch-action:none}
+.zf-g .gl{position:absolute;left:-26px;width:52px;top:12px;bottom:0;border:solid rgb(255 255 255/.42);border-width:0 1px;background:linear-gradient(90deg,rgb(255 255 255/.24),rgb(255 255 255/.05) 20%,rgb(255 255 255/.01) 64%,rgb(255 255 255/.15));box-shadow:3px 0 9px rgb(0 0 0/.28)}
+.zf-g .ha{position:absolute;left:-1px;width:2px;top:14px;bottom:0;background:#ff2b1e;box-shadow:0 0 5px rgb(255 50 36/.65)}
+.zf-g b{position:absolute;left:0;top:0;translate:-50% 0;min-width:58px;padding:6px 8px 5px;border-radius:9px;text-align:center;background:#222832;color:#fff;font:840 16px/1 var(--f);font-stretch:110%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 2px 8px rgb(0 0 0/.5);transition:background .16s}.zf-g.fest b{background:#c51d14}
+.zf-g .kl{position:absolute;left:-30px;width:60px;bottom:-16px;height:24px;border-radius:5px 5px 12px 12px;background:linear-gradient(90deg,rgb(0 0 0/.42) 1px,rgb(255 255 255/.65) 1px,rgb(255 255 255/.65) 2px,transparent 2px) 50% 11px/5px 8px repeat-x content-box,linear-gradient(#fbfcfc,#c9cdd1 26%,#9aa0a6 74%,#6d7379);padding:0 12px;box-sizing:border-box;box-shadow:0 4px 10px rgb(0 0 0/.55),inset 0 0 0 1px rgb(0 0 0/.25);cursor:grab}
+.zf-g::after{content:"";position:absolute;left:-30px;width:60px;top:0;bottom:-20px;cursor:grab}.zf-g.zieht .kl,.zf-g.zieht::after{cursor:grabbing}.zf-g:focus-visible .kl{outline:3px solid #fff;outline-offset:2px}
+/* Ablesung */
+.zf-i{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 24px;min-height:92px;padding:18px 18px 12px 24px;box-sizing:border-box;background:linear-gradient(#1a1f26,#0e1115)}
+.zf-i p{margin:0}.zf-p{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}.zf-p b{min-width:2.35em;font:900 44px/1 var(--f);font-stretch:118%;letter-spacing:-.045em}.zf-p span{font:660 17px/1 var(--f);color:rgb(255 255 255/.80)}
+.zf-x{font:500 15px/1.35 var(--f);color:rgb(255 255 255/.84)}.zf-x b{display:block;font-weight:760;font-size:17px;line-height:1.3;color:#fff}.zf-x span{display:block}.zf-x i{margin:0 7px 0 1px;vertical-align:-1px}
+.zf-k{display:flex;gap:8px}.zf-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border:0;border-radius:23px;background:rgb(255 255 255/.13);color:#fff;font:720 15px/1 var(--f);cursor:pointer;transition:opacity .2s}.zf-b .ic{width:18px;height:18px}.zf-b:active{transform:scale(.97)}.zf-b:disabled{opacity:.4;cursor:default}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .zf-m{--gl:.18}}:root[data-theme=dark] .zf-m{--gl:.18}
+/* Aufnahme läuft */
+.zf-f.vor .zf-l li{opacity:0;transform:translateX(-12px)}.zf-f.vor .zf-l li.da{opacity:1;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.2,1.3,.4,1)}.zf-f.vor .zf-l li.an button{background:none;color:#fff;box-shadow:none;text-shadow:0 1px 3px rgb(0 0 0/.8)}.zf-f.vor .zf-g{opacity:0}.zf-g{transition:opacity .35s}.zf:has(.vor) :is(.zf-x,.zf-k){opacity:0}.zf-x,.zf-k{transition:opacity .4s}
+@container zf (max-width:619px){.zf-h{flex-wrap:wrap;gap:12px;padding:18px 14px 8px 18px}.zf-h .cht{flex:1 1 100%;padding-right:52px}.zf-h h2{font-size:24px}.zf-h p{font-size:14px}.zf-h p span{display:none}.zf-h .tgl{position:absolute;right:14px;top:12px}
+.zf-l{bottom:42px;background:linear-gradient(90deg,rgb(6 9 14/.72),rgb(6 9 14/.5) 66%,transparent)}.zf-l li{left:3px}.zf-l button{gap:4px;height:21px;padding:0 6px;font-size:13px}.zf-l time{min-width:39px}.zf-l b{min-width:30px}.zf-l i{position:absolute;right:-8px;width:9px;height:9px}.zf-m{font-size:13.5px}.zf-m em{left:10px;font-size:13px}
+.zf-i{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:22px 16px 16px}.zf-p b{font-size:36px;min-width:2.2em}.zf-p span{font-size:15px}.zf-x{min-height:60px;font-size:14px}.zf-x b{font-size:15.5px}.zf-k{grid-column:1/-1}.zf-b{flex:1}}
+@media (max-width:760px){.zf-f{height:430px}}
+@container zf (max-width:340px){.zf-i{grid-template-columns:minmax(0,1fr)}}
+/* Handy quer */
+@media (min-width:600px) and (max-height:500px){.zf-f{height:400px}.zf-h p span{display:none}}

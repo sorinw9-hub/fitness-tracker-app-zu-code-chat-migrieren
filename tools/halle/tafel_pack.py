@@ -1,0 +1,20 @@
+# packt die Teile der Anzeigetafel nach b/zt-*.webp. Gehäuse: Deckkraft = 1 - Abdunklung, Farbe = Glanz, so färbt CSS den Lack. Modul: außen nur Schatten/Kantenlicht, innen deckend
+HIER = __file__.rsplit('/', 1)[0]; APP = HIER.rsplit('/tools/', 1)[0]  # dieser Ordner, Wurzel des Repos
+import cv2, numpy as np, io, sys, os
+from PIL import Image
+D = '/home/user/render/tafel/'; Z = APP+'/b/'
+def l(n): a = cv2.imread(D + n + '.png', -1).astype('float32') / 65535; return a[..., [2, 1, 0, 3]] if a.shape[2] == 4 else np.dstack([a[..., ::-1], np.ones(a.shape[:2], 'float32')])
+def klein(a, w, h): p = a.copy(); p[..., :3] *= p[..., 3:]; p = cv2.resize(p, (w, h), interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:], 1e-4); return p
+def sp(a, n, q, aq=92): im = Image.fromarray((a.clip(0, 1) * 255 + .5).astype('uint8'), 'RGBA'); im.save(Z + n + '.webp', quality=q, method=6, alpha_quality=aq, exact=False); print(n, im.size, os.path.getsize(Z + n + '.webp'))
+for L in ('tag', 'nacht'):
+    if os.path.exists(D + f'gehaeuse-{L}-weiss.png') and os.path.exists(D + f'gehaeuse-{L}-schwarz.png'):
+        W, K = l(f'gehaeuse-{L}-weiss'), l(f'gehaeuse-{L}-schwarz'); h, w = W.shape[:2]; S = K[..., :3].copy(); innen0 = np.zeros((h, w), 'float32'); innen0[int(.0245 * 2000):-int(.0245 * 2000), int(.0245 * 2000):-int(.0245 * 2000)] = 1; innen0 = cv2.GaussianBlur(innen0, (0, 0), 3)[..., None]; W = W.copy(); W[..., :3] = W[..., :3] * (1 - innen0) + cv2.GaussianBlur(W[..., :3], (0, 0), 7) * innen0; S0 = S.copy(); S = S * (1 - innen0) + cv2.GaussianBlur(S, (0, 0), 7) * innen0; sch = np.zeros((h, w), 'float32'); [cv2.circle(sch, (int(x), int(y)), 15, 1, -1, cv2.LINE_AA) for x in (71, w - 71) for y in (71, h - 71)]; sch = sch[..., None]; W0 = l(f'gehaeuse-{L}-weiss'); W[..., :3] = W[..., :3] * (1 - sch) + W0[..., :3] * sch; S = S * (1 - sch) + S0 * sch; ref = np.percentile((W[..., :3] - S)[130:-130, 130:-130].mean(-1), 97); T = ((W[..., :3] - S).mean(-1) / ref); S = np.maximum(S - S[h // 2 - 40:h // 2 + 40, w // 2 - 200:w // 2 + 200].mean((0, 1)) * {'tag': .62, 'nacht': .45}[L] * (1 - sch), 0) + np.clip(T - 1, 0, 1)[..., None] * .35; T = np.clip(T, 0, 1); al = np.maximum(1 - T, S.max(-1)).clip(0, 1); rgb = S / np.maximum(al, .004)[..., None]
+        o = np.dstack([rgb.clip(0, 1), al * W[..., 3]]); print(L, 'ref', round(float(ref), 3), 'Glanz Mitte', S[h // 2, w // 2].round(3), 'T oben/unten', T[140, w // 2].round(3), T[-140, w // 2].round(3)); o[..., 3] = np.where(o[..., 3] > .985, 1, o[..., 3]); sp(o, f'zt-gehaeuse-{L}', 84)
+    if os.path.exists(D + f'modul-{L}-matt.png'):
+        a = l(f'modul-{L}-matt'); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype('float32'); px = w / .090; X, Y = np.abs((x + .5) / px - .045), np.abs((y + .5) / px - .060); q = .0055; dx, dy = np.maximum(X - (.037 - q), 0), np.maximum(Y - (.052 - q), 0); d = np.hypot(dx, dy) - q; innen = np.clip((-.0007 - d) / .0006, 0, 1)
+        g = a[..., :3].mean(-1); f = np.median(np.concatenate([g[:6].ravel(), g[-6:].ravel(), g[:, :6].ravel(), g[:, -6:].ravel()])); v = g / f; rand = np.clip(np.minimum.reduce([x, w - 1 - x, y, h - 1 - y]) / (w * .055), 0, 1); dk, he = np.clip(1 - v, 0, 1) * rand, np.clip((g - f) / (1 - f), 0, 1) * rand
+        al = np.where(dk > he, dk, he); rgb = np.where((dk > he)[..., None], 0., 1.) * np.ones(3); al = al * (1 - innen) + innen; rgb = rgb * (1 - innen[..., None]) + a[..., :3] * innen[..., None]
+        sp(klein(np.dstack([rgb, al]).astype('float32'), 270, 360), f'zt-modul-{L}', 90)
+        for n, (y0, y1) in {'oben': (.16, .48), 'unten': (.53, .88)}.items(): t = a[int(h * y0):int(h * y1), int(w * .2):int(w * .8), :3]; print('  ', L, n, '#%02x%02x%02x' % tuple((t[:int(len(t) * .2)].mean((0, 1)) * 255).astype(int)), '#%02x%02x%02x' % tuple((t[-int(len(t) * .2):].mean((0, 1)) * 255).astype(int)))
+    for n, (w, q) in {'taster': (120, 88), 'hebel': (96, 88), 'lampe': (220, 88)}.items():
+        if os.path.exists(D + f'{n}-{L}.png'): a = l(f'{n}-{L}'); sp(klein(a, w, round(w * a.shape[0] / a.shape[1])), f'zt-{n}-{L}', q)

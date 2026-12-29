@@ -1,0 +1,90 @@
+/* ---------- Spindreihe auf Heute: gerenderte Stahltüren, Licht in den Schlitzen, Türen öffnen sich räumlich ---------- */
+.spw{position:relative;container:spw/inline-size;margin:16px 0;--b1:url(b/spind-breit-tag.webp);--b2:url(b/spind-hoch-tag.webp);--bi:url(b/spind-innen-breit-tag.webp);--bj:url(b/spind-innen-hoch-tag.webp);--br:url(b/spind-rueck-tag.webp);--bf:url(b/spind-fach-tag.webp);--cr:#f7efdd;--cr2:#f3ebda;--li:.86;--lack:light-dark(#46696b,#223634)}
+.spw[data-licht=morgen]{--b1:url(b/spind-breit-morgen.webp);--b2:url(b/spind-hoch-morgen.webp)}
+.spw[data-licht=abend]{--b1:url(b/spind-breit-abend.webp);--b2:url(b/spind-hoch-abend.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .spw{--b1:url(b/spind-breit-nacht.webp);--b2:url(b/spind-hoch-nacht.webp);--bi:url(b/spind-innen-breit-nacht.webp);--bj:url(b/spind-innen-hoch-nacht.webp);--br:url(b/spind-rueck-nacht.webp);--bf:url(b/spind-fach-nacht.webp);--cr:#f3e6cb;--cr2:#d9cbb0;--li:1}}
+:root[data-theme=dark] .spw{--b1:url(b/spind-breit-nacht.webp);--b2:url(b/spind-hoch-nacht.webp);--bi:url(b/spind-innen-breit-nacht.webp);--bj:url(b/spind-innen-hoch-nacht.webp);--br:url(b/spind-rueck-nacht.webp);--bf:url(b/spind-fach-nacht.webp);--cr:#f3e6cb;--cr2:#d9cbb0;--li:1}
+.spw .sec-h{margin-top:4px}
+.spw-b{position:relative;aspect-ratio:1.9/1.006;border-radius:28px;background:var(--b1) 0 0/100% 100%,light-dark(#5d7f83,#1b2b2b);box-shadow:inset 0 0 0 1px var(--hi2),0 18px 40px -22px rgb(0 0 0/.5)}
+.spw-l{position:absolute;inset:0;margin:0;padding:0;list-style:none;--u:15.1895cqw}
+/* Jedes Teil der Tür bekommt seine vollständige Projektion (gemeinsamer Fluchtpunkt --cx/--cy, gemessen ab der Angel). Kein preserve-3d: Safari verschluckt darin gedrehte Flächen */
+.sp{position:absolute;left:calc(2.9316% + var(--i)*15.78947%);top:22.0676%;width:15.1895%;height:65.6064%;--th:0deg;--w:var(--w1);--dy:7.7273%;--dh:22.8788%;--cx:calc(47.0684cqw - var(--i)*15.78947cqw);--cy:12.672cqw;
+--raum:translate(var(--cx),var(--cy)) perspective(calc(var(--u)*8)) translate(calc(var(--cx)*-1),calc(var(--cy)*-1)) rotateY(var(--th))}
+.sp.spalt{--th:-13deg}.sp.auf{z-index:3;--th:var(--w)}.spw.hold .sp.spalt{--th:0deg}
+/* Türblatt: vorn der Ausschnitt des großen Bildes, davor Licht und Schrift; hinten die Rückseite, dazwischen die Kante */
+.sp-f,.sp-r,.sp-k{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform-origin:0 0;transition:transform .95s cubic-bezier(.5,0,.6,1),visibility 0s 1s}
+.sp-f{display:block;text-align:left;color:var(--cr);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:var(--raum);background:var(--b1) calc((.0557 + var(--i)*.3)/(1.9 - .2886)*100%) calc(.222/(1.006 - .66)*100%)/calc(1.9/.2886*100%) calc(1.006/.66*100%),var(--lack);font-family:var(--f)}
+.sp-r,.sp-k{visibility:hidden;cursor:pointer}
+.sp-r{background:var(--br) 0 0/100% 100%,var(--lack);transform:var(--raum) translateZ(calc(var(--u)*-.048)) translateX(100%) rotateY(180deg)}
+.sp-k{top:.3%;height:99.4%;width:calc(var(--u)*.05);transform:var(--raum) translateX(var(--u)) rotateY(90deg);background:linear-gradient(90deg,light-dark(#6d9296,#38544e),light-dark(#3c6469,#1d3331) 30%,light-dark(#2b4a4e,#101d1c))}
+@supports (transition-timing-function:linear(0,1)){.sp-f,.sp-r,.sp-k{transition-timing-function:linear(0,.02 8%,.09 16%,.21 24%,.38 32%,.6 40%,.84 48%,1 53%,.965 59%,.945 65%,.955 71%,1 79%,.988 86%,1 93%,1)}}   /* fällt zu und federt am Rahmen nach */
+.sp.auf :is(.sp-f,.sp-r,.sp-k){transition:transform 1.15s cubic-bezier(.24,1.24,.38,1);visibility:visible}
+.sp.spalt :is(.sp-r,.sp-k){visibility:visible}
+@media (hover:hover){.sp:not(.auf):hover{--gl:1.35;--th:-10deg;cursor:pointer}.sp.spalt:not(.auf):hover{--th:-19deg}.sp:not(.auf):hover :is(.sp-f,.sp-r,.sp-k){visibility:visible;transition:transform .5s cubic-bezier(.24,1.24,.38,1)}.sp:hover .sp-i{visibility:visible;transition-delay:0s}}
+.sp:not(.auf):has(.sp-f:active){--th:-3deg}.sp:not(.auf):has(.sp-f:active) :is(.sp-f,.sp-r,.sp-k){transition:transform .14s}
+.sp-f:focus-visible{outline:3px solid var(--cr);outline-offset:-5px;border-radius:7px}
+/* Schatten des offenen Blatts auf dem Nachbarn */
+.sp::before{content:"";position:absolute;z-index:-1;right:100%;top:1%;bottom:1%;width:62%;background:linear-gradient(270deg,rgb(0 0 0/.46),transparent);opacity:0;transition:opacity .7s;pointer-events:none}.sp.auf::before{opacity:1}.sp:first-child::before{display:none}
+/* Lichtschlitze: zehn Wochen, unten hell, oben läuft das Licht aus */
+.sp-s{position:absolute;left:0;right:0;top:var(--dy);height:var(--dh);pointer-events:none}
+.sp-s::before{content:"";position:absolute;inset:-34% 2%;background:radial-gradient(50% 50% at 50% 56%,rgb(255 176 82/calc(.36*var(--li))),transparent);opacity:var(--gl,1);transition:opacity .4s}
+.sp-s i{position:absolute;top:1.6%;bottom:1.6%;left:calc(14.2931% + var(--j)*7.4498%);width:4.3659%;border-radius:99px;overflow:hidden;overflow:clip;box-shadow:0 0 calc(var(--u)*.05) rgb(255 164 62/calc(.62*var(--li)*min(1,var(--h)*2.2)))}
+.sp-s i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent,#ffdf9f 7%,#ffc264 24%,#ff9a34 78%,#f7801f);transform:translateY(calc((1 - var(--h))*100%))}
+.sp-s i.jetzt::before{background:linear-gradient(transparent,#fffdf4 6%,#fff0cd 40%,#ffd083)}
+.sp-s i.aus{box-shadow:none}.sp-s i.aus::before{display:none}
+.sp-s i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.5px 2px rgb(0 0 0/.65),inset 1px 0 1px rgb(0 0 0/.35)}
+.sp-s.pkt i{box-shadow:none}.sp-s.pkt i::before{top:auto;bottom:0;height:17%;transform:translateY(calc(var(--h)*-488%));background:#ffd084;box-shadow:0 0 6px 2px rgb(255 164 62/.8)}.sp-s.pkt i.jetzt::before{background:#fffaf0}
+/* Namenskarte, Zahl, Zusatz */
+.sp-n{position:absolute;left:11%;right:11%;top:37.2727%;height:7.5758%;display:grid;place-items:center;font:700 max(13px,calc(var(--u)*.099))/1 var(--f);font-stretch:88%;letter-spacing:-.01em;color:#1e160c;white-space:nowrap}
+.sp-w{position:absolute;left:9.6%;top:48.4%;font:870 calc(var(--u)*min(.272,.85/var(--l)))/1 var(--f);font-stretch:118%;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 1px rgb(0 0 0/.28)}
+.sp-w small{font-size:.40em;font-weight:740;font-stretch:104%;letter-spacing:-.01em;margin-left:.3em;color:var(--cr2)}
+.sp-u{position:absolute;left:9.6%;top:62.6%;width:64%;display:grid;justify-items:start;gap:.28em;font:600 max(13px,calc(var(--u)*.096))/1.27 var(--f);font-stretch:90%;color:var(--cr2);text-wrap:balance}
+.spw .sp-u .dl{padding:0;background:none;font:inherit;font-weight:740;color:var(--cr);white-space:normal;display:inline}.spw .sp-u .dl.up{color:light-dark(#b9f5c8,#8fe3a6)}.spw .sp-u .dl.down{color:light-dark(#ffd2c4,#ffb09a)}.sp-u .dl .vs{color:var(--cr2)}
+/* Anhänger am Schloss: Kugelkette und kleine Scheibe in der Farbe der Kennzahl */
+.sp-a{position:absolute;left:87.526%;top:67.2727%;width:0;height:calc(var(--u)*.44);transform-origin:0 0;transform:rotate(1.5deg)}
+.sp-a::before{content:"";position:absolute;left:-1.7px;top:calc(var(--u)*.050);height:calc(var(--u)*.17);width:3.4px;background:radial-gradient(circle at 38% 32%,#fff,#c9c1b0 34%,#6d6454 62%,rgb(30 24 16/.65) 72%,transparent 76%) 0 0/3.4px 3.4px;filter:drop-shadow(1.5px 2px 1px rgb(0 0 0/.4))}
+.sp-a i{--px:calc(var(--k,8)*12.3853% + .4587%);position:absolute;left:calc(var(--u)*-.105);top:calc(var(--u)*.205);width:calc(var(--u)*.21);height:calc(var(--u)*.21);border-radius:50%;background:url(b/scheiben.webp) var(--px) 96.552%/972% 216%,var(--tc);box-shadow:2px 3px 3px rgb(0 0 0/.42),4px 9px 9px -2px rgb(0 0 0/.34)}
+.pendel .sp-a{animation:sppen 2.6s cubic-bezier(.36,0,.4,1) both}
+@keyframes sppen{0%{transform:rotate(1.5deg)}9%{transform:rotate(-27deg)}24%{transform:rotate(19deg)}40%{transform:rotate(-13deg)}56%{transform:rotate(9deg)}72%{transform:rotate(-4deg)}87%{transform:rotate(3deg)}100%{transform:rotate(1.5deg)}}
+/* Innenraum */
+.sp-i{position:absolute;inset:0;visibility:hidden;transition:visibility 0s 1s;color:#f4ead6;background:var(--bi) 0 0/100% 100%,#14282a;box-shadow:inset 0 0 calc(var(--u)*.05) rgb(0 0 0/.6)}
+.sp.auf .sp-i,.sp.spalt .sp-i{visibility:visible;transition-delay:0s}
+.sp-d{position:absolute;left:0;right:0;top:0;height:33.14%;background:var(--bf) calc(var(--n)*20%) 0/600% 100%}
+.sp-i ul{position:absolute;left:10%;right:10%;top:38%;bottom:50px;margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(auto-fill,23px);grid-auto-rows:0;overflow:hidden;overflow:clip}
+.sp-i li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:17px 4px;align-items:baseline;gap:0 4px;overflow:hidden;overflow:clip;font:600 13.5px/17px var(--f);font-stretch:88%;font-variant-numeric:tabular-nums;color:#d8cdb6;white-space:nowrap}
+.sp-i li b{font-weight:760;color:#fbf4e4}.sp-i li.jetzt{color:#fff}
+.sp-b{grid-column:1/-1;position:relative;height:4px;border-radius:2px;background:rgb(0 0 0/.42);box-shadow:0 1px 0 rgb(255 255 255/.12);display:flex;gap:1px}
+.sp-b>i{flex:none;height:4px;width:calc(var(--q)*100%);border-radius:2px;background:linear-gradient(rgb(255 255 255/.45),transparent 60%,rgb(0 0 0/.25)),var(--bc)}
+.sp-b>i:not(:only-child){width:calc(100%/var(--m,9) - 1px)}
+.sp-b.pkt>i{position:absolute;left:calc(var(--q)*(100% - 7px));top:-1.5px;width:7px;height:7px;border-radius:50%;background:#ffd084;box-shadow:0 0 5px rgb(255 170 70/.7)}
+.sp-g{position:absolute;left:7%;right:7%;bottom:4px;height:44px;padding:0 4px;border:0;border-radius:12px;background:rgb(255 255 255/.15);box-shadow:inset 0 1px 0 rgb(255 255 255/.20);color:#fff8e8;font:700 max(13.5px,calc(var(--u)*.094))/1 var(--f);font-stretch:92%;cursor:pointer;white-space:nowrap}
+/* angelehnt: warmes Licht im Spalt, Inhalt erst beim Öffnen */
+.sp-i ul,.sp-g{visibility:hidden}.sp.auf :is(.sp-i ul,.sp-g){visibility:visible}
+.sp-i::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 46% at 100% 4%,rgb(255 232 190/calc(.95*var(--li))),transparent),radial-gradient(60% 30% at 100% 37%,rgb(255 214 156/calc(.80*var(--li))),transparent),linear-gradient(90deg,transparent 55%,rgb(255 176 92/calc(.34*var(--li))));transition:opacity .5s;pointer-events:none}.sp.auf .sp-i::after{opacity:0}
+.sp-g:active{background:rgb(255 255 255/.28)}.sp-g:focus-visible{outline:2.5px solid #fff8e8;outline-offset:1px}
+@media (hover:hover){.sp-g:hover{background:rgb(255 255 255/.24)}}
+.sp.auf .sp-i li,.sp.auf .sp-g{animation:fade .5s calc(.28s + var(--z,0)*45ms) both}
+@container spw (min-width:600.02px){
+.spw>.sec-h{position:absolute;z-index:4;left:2.9%;right:2.9%;top:0;height:calc(21.4cqw*.53);margin:0;flex-wrap:nowrap}
+.spw>.sec-h h2{color:light-dark(#1d1812,#f6ecd6);font-size:clamp(25px,3.5cqw,40px);transform:translateY(-34%)}.spw>.sec-h .rng{position:absolute;left:1px;top:calc(50% + clamp(5px,.75cqw,9px));font-size:max(14px,1.55cqw);color:light-dark(#3a332a,#eadcc0)}
+.spw>.sec-h .seg{background:light-dark(rgb(255 252 244/.62),rgb(24 18 12/.56));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 light-dark(rgb(255 255 255/.8),rgb(255 255 255/.14)),0 6px 16px -8px rgb(0 0 0/.4)}.spw>.sec-h .seg button:not([aria-pressed=true]){color:light-dark(#3d362c,#e6dabf)}
+}
+@container spw (max-width:600px){
+.spw>.sec-h .rng{color:var(--ink2)}.spw>.sec-h .seg button:not([aria-pressed=true]){color:light-dark(#46413a,#d6cdbc)}
+.spw-b{aspect-ratio:.93/1.367;border-radius:24px;background-image:var(--b2),none}
+.spw-l{--u:31.0323cqw}
+.sp{--cx:calc(47.7742cqw - var(--c)*32.2581cqw);--cy:calc(48.626cqw - var(--r)*59.29cqw);left:calc(2.2258% + var(--c)*32.2581%);top:calc(12.9188% + var(--r)*40.3365%);width:31.0323%;height:39.5026%;--w:var(--w2);--dy:7.963%;--dh:17.7778%}
+.sp-f{background:var(--b2) calc((.0207 + var(--c)*.3)/(.93 - .2886)*100%) calc((.1766 + var(--r)*.5514)/(1.367 - .54)*100%)/calc(.93/.2886*100%) calc(1.367/.54*100%),var(--lack)}
+.sp:nth-child(4)::before{display:none}
+.sp-n{top:31.8519%;height:11.4815%;font-stretch:84%}.sp-w{top:45.6%}.sp-u{top:61.4%;width:68%;font-stretch:80%;gap:.1em}
+.sp-a{top:68.3333%}.sp-a::before{height:calc(var(--u)*.10)}.sp-a i{top:calc(var(--u)*.135);left:calc(var(--u)*-.1);width:calc(var(--u)*.2);height:calc(var(--u)*.2)}
+.sp-i{background-image:var(--bj),none}.sp-d{display:none}.sp-i ul{left:9%;right:9%;top:12%;bottom:50px;grid-template-rows:repeat(auto-fill,22px)}.sp-i li{font-stretch:82%}
+.sp-g{font-stretch:82%;left:5%;right:5%}
+}
+@container spw (max-width:330px){.sp-n{font-stretch:75%}}
+/* Auftritt: Tür für Tür gehen die Lichter an */
+.spw.play .sp-s i::before{animation:spl .75s var(--out) both;animation-delay:calc(.15s + var(--i)*110ms + var(--j)*26ms)}
+.spw.play .sp-s::before,.spw.play .sp-s i{animation:spg .6s both;animation-delay:calc(.15s + var(--i)*110ms + var(--j,0)*26ms)}
+.spw.hold .sp-s i::before,.spw.hold .sp-s::before,.spw.hold .sp-s i{animation-play-state:paused}
+@keyframes spl{from{transform:translateY(100%)}}@keyframes spg{0%{opacity:0}35%{opacity:.8}50%{opacity:.35}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sp :is(.sp-f,.sp-r,.sp-k),.sp.auf :is(.sp-f,.sp-r,.sp-k),.sp::before,.sp-i{transition:none}.pendel .sp-a,.sp.auf .sp-i li,.sp.auf .sp-g,.spw.play .sp-s i,.spw.play .sp-s i::before,.spw.play .sp-s::before{animation:none}}

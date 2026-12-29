@@ -1,0 +1,61 @@
+/* ---------- Unter der Bühne: Milchglas vor der unscharfen Halle, Scheiben aus dem Foto-Bogen b/scheiben.webp ---------- */
+.stage{min-height:0}
+.stage:has(.stage-cv.on)~.page{--pg:light-dark(rgb(247 244 237/.60),rgb(15 13 12/.52));--cd:light-dark(rgb(255 254 251/.74),rgb(38 34 31/.56));--cd2:light-dark(rgb(60 48 24/.075),rgb(255 246 232/.085));--cdl:light-dark(rgb(60 48 24/.11),rgb(255 246 232/.09))}
+/* der Fußraum gehört aufs Blatt, sonst endet es vor dem Seitenende */
+main:has(>.page){padding-bottom:0}
+main>.page{padding-bottom:var(--fuss)}
+.page{   /* kein overflow-x:clip hier: zusammen mit den runden Ecken verschluckt Safaris Engine alles mit perspective(); body schneidet schon ab */background:var(--pg,var(--bg));box-shadow:inset 0 1.5px 0 var(--hi),0 -26px 60px -18px rgb(0 0 0/.42)}
+.page .card,.page .group,.page .tpl,.page .qr{background:var(--cd,var(--card))}
+.page .card,.page .group{box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--hi2),0 18px 40px -22px rgb(0 0 0/.42)}
+.page :is(.tgl,.mini,.icon-btn):not([aria-pressed=true]),.page .seg,.page .chip:not([aria-pressed=true]),.page .btn.ghost,.page .card .dl{background:var(--cd2,var(--card2))}
+.page .seg .thumb{background:light-dark(#fffefb,rgb(255 246 232/.19));box-shadow:light-dark(0 1px 5px rgb(60 40 10/.20),inset 0 1px 0 rgb(255 255 255/.20))}
+.page .tblw thead th{background:light-dark(#fcfaf5,#24201d)}
+/* Scheiben */
+.av,.wd .dots i,.fab{--px:calc(var(--k,8)*12.3853% + .4587%)}
+.av{background:url(b/scheiben.webp) var(--px) 3.448%/972% 216%,color-mix(in oklab,var(--tc) 87%,light-dark(var(--tc),#000));box-shadow:0 1px 2px rgb(0 0 0/.28),0 7px 14px -4px rgb(0 0 0/.42)}
+.av .ic{width:50%;height:50%;stroke-width:2.3;filter:none}
+.dock .tile .av{box-shadow:0 2px 4px rgb(0 0 0/.34),0 14px 22px -8px rgb(0 0 0/.6)}
+.dock .wd .dots i{width:19px;height:19px;margin:0 -4px;background:url(b/scheiben.webp) var(--px) 96.552%/972% 216%,var(--tc);box-shadow:0 1px 2px rgb(0 0 0/.5)}
+.fab{--k:0;background:url(b/scheiben.webp) var(--px) 3.448%/972% 216%,var(--brand);box-shadow:0 2px 5px rgb(0 0 0/.34),0 16px 28px -8px rgb(0 0 0/.55),0 10px 34px -6px color-mix(in srgb,var(--brand) 50%,transparent)}
+/* Kante der Scheibe von der Seite: runder Gummi, Licht von oben links */
+.hb-p i,.hb-b{background:linear-gradient(180deg,rgb(0 0 0/.34),rgb(255 255 255/.10) 9%,rgb(255 255 255/.42) 21%,rgb(255 255 255/.10) 36%,rgb(0 0 0/0) 54%,rgb(0 0 0/.42) 92%,rgb(0 0 0/.30)),var(--bc)}
+.hb-p i{box-shadow:0 5px 7px -3px rgb(0 0 0/.42);border-radius:min(5px,34%)}
+.hb-t::before{height:7px;margin-top:-3.5px;border-radius:4px;background:linear-gradient(light-dark(#8e9298,#4b4e54),light-dark(#f2f4f6,#a2a6ad) 28%,light-dark(#c3c7cc,#62666c) 52%,light-dark(#7d8187,#232529));box-shadow:0 4px 6px -2px rgb(0 0 0/.35)}
+.pfoto{pointer-events:none}
+.ins{border-color:var(--cdl,var(--line2))}
+/* Verlauf: Monatsstapel, Einstellungen: Lichtschalter */
+.dock.dv{grid-template-columns:auto minmax(0,1fr)}
+.dock.dv .ds{gap:12px 26px;flex-wrap:wrap;align-content:center;max-width:430px}
+.dock .dm{padding:14px 0 12px;overflow:hidden}
+.mst{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 14px;height:100%;align-items:flex-end}
+.mst::-webkit-scrollbar{display:none}
+.mst button{flex:1 0 62px;max-width:110px;display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--ink2);padding:8px 4px 7px;border-radius:18px;cursor:pointer;font:650 14px/1.15 var(--f);transition:background .25s,color .25s}
+.mst b{font:830 21px/1 var(--f);font-stretch:114%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mst button[aria-pressed=true]{background:light-dark(rgb(255 255 255/.86),rgb(255 255 255/.17));color:var(--ink);box-shadow:light-dark(0 2px 8px rgb(60 40 10/.18),inset 0 1px 0 rgb(255 255 255/.2))}
+.mst button:hover{color:var(--ink)}.mst button:active{transform:scale(.95)}
+.stk{display:flex;flex-direction:column-reverse;gap:1px;height:92px;width:40px;margin-bottom:6px;border-bottom:3px solid light-dark(#8d9198,#8b8f96)}
+.stk i{flex:0 0 calc((89px - var(--n)*1px)/var(--n));max-height:9px;border-radius:min(2px,40%);background:linear-gradient(90deg,rgb(0 0 0/.42),rgb(255 255 255/.12) 12%,rgb(255 255 255/.46) 27%,rgb(255 255 255/.08) 44%,rgb(0 0 0/.10) 66%,rgb(0 0 0/.46)),var(--tc)}
+.view-in .stk i{animation:stapel .5s var(--soft) both;animation-delay:calc(.35s + var(--i)*13ms)}
+@keyframes stapel{from{opacity:0;transform:translateY(-34px)}}
+.sec-h .search{flex:0 1 360px}
+.lamp{display:grid;gap:9px}.lamp .klabel{font-size:15px;font-weight:620}
+.dock.dset{grid-template-columns:auto minmax(0,1fr)}
+.dock .dx .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.group{scroll-margin-top:22px}
+.tabbar{background:var(--gls);-webkit-backdrop-filter:var(--glsb);backdrop-filter:var(--glsb);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--hi2),0 18px 44px -8px rgb(0 0 0/.5)}
+@media (max-width:1023px){.dock.dv,.dock.dset{grid-template-columns:minmax(0,1fr)}.dock.dv .ds{max-width:none;justify-content:space-between}}
+@media (max-width:760px){.stk{height:64px;width:34px}.stk i{flex-basis:calc((61px - var(--n)*1px)/var(--n))}.mst button{flex-basis:54px}.sec-h .search{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.view-in .stk i{animation:none}}
+#banner:not(:empty)~main .stage .stage-in{min-height:clamp(560px,calc(100svh - 116px),1300px)}
+#banner:not(:empty){padding-top:14px;background:var(--bg)}
+.stage-3d.sc>:not(canvas){filter:opacity(var(--so,1))}
+.stage.k .onbar .big small,.stage.k .onbar .klabel{color:light-dark(var(--ink),var(--ink2))}
+.spr .brand .logo{--k:0;--px:.4587%;border-radius:50%;background:url(b/scheiben.webp) var(--px) 96.552%/972% 216%;filter:none;box-shadow:0 2px 4px rgb(0 0 0/.35),0 8px 16px -5px rgb(0 0 0/.55)}.spr .brand .logo>*{display:none}
+.stage[style*="--vor"]{background:linear-gradient(light-dark(rgb(236 226 206/.35),rgb(8 9 14/.46)) 0 0),var(--vor) 50% 42%/cover no-repeat,light-dark(#c9c0b0,#0b0a0a)}
+
+/* sehr schmale Telefone: Beschriftungen enger setzen, damit nichts anstößt */
+@media (max-width:350px){
+.tabbar a>span:last-child,.tabbar a{font-stretch:68%;letter-spacing:0}
+.dock .ds .mstats{gap:8px 10px}.dock .ds .mstats b{font-size:17px;font-stretch:92%}.dock .ds .mstats b small{font-stretch:80%}.dock .ds .mstats span{font-size:13px;font-stretch:76%}
+}
+@media (max-width:350px){.list .rm b{font-stretch:86%;letter-spacing:-.02em}}

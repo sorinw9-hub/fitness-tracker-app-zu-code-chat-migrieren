@@ -1,0 +1,54 @@
+/* ---------- Letzte Einheiten auf Ausdauer: Startnummern an der Leine, dahinter das Stadion aus Augenhöhe.
+   1 mm = var(--m); Bild einer Nummer 264 × 232 mm, Leine 15 mm unter der Oberkante, Blatt 236 × 184 mm ab 14/36 mm.
+   Das Papier ist eine Fläche (--pa), Schatten der Falten und ein Rest Glanz liegen mit den Nadeln darüber (.bib-f),
+   das übrige Licht der Falten unter dem Druck auf dem Papier (--l1…3) ---------- */
+.bib{position:relative;isolation:isolate;container:bib/inline-size;overflow:hidden;overflow:clip;margin-bottom:16px;border-radius:28px;background:var(--gf);color:var(--tk);box-shadow:inset 0 0 0 1px rgb(255 255 255/.10),0 18px 40px -22px rgb(0 0 0/.5);
+--g1:url(b/bib-sommer-tag.webp);--f1:url(b/bib-1-tag.webp);--f2:url(b/bib-2-tag.webp);--f3:url(b/bib-3-tag.webp);--l1:url(b/bib-1-tag-l.webp);--l2:url(b/bib-2-tag-l.webp);--l3:url(b/bib-3-tag-l.webp);--sl:url(b/bib-seil-tag.webp);--gf:light-dark(#a9bfdc,#0d1424);--tk:#0c1a31;--tk2:#1c2c48;--pa:#e4e2dc;--ti:#17120e;--kn:rgb(255 255 255/.86);--ki:#101b30}
+.bib[data-licht=morgen]{--g1:url(b/bib-sommer-morgen.webp);--pa:#eadfce}.bib[data-licht=abend]{--g1:url(b/bib-sommer-abend.webp);--pa:#ecd9c0}
+.bib[data-jahr=winter]{--g1:url(b/bib-winter-tag.webp)}.bib[data-jahr=winter][data-licht=morgen]{--g1:url(b/bib-winter-morgen.webp)}.bib[data-jahr=winter][data-licht=abend]{--g1:url(b/bib-winter-abend.webp)}
+.bib[data-jahr=bad]{--g1:url(b/bib-bad-tag.webp)}.bib[data-jahr=bad][data-licht=morgen]{--g1:url(b/bib-bad-morgen.webp)}.bib[data-jahr=bad][data-licht=abend]{--g1:url(b/bib-bad-abend.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bib.bib{--g1:url(b/bib-sommer-nacht.webp);--f1:url(b/bib-1-nacht.webp);--f2:url(b/bib-2-nacht.webp);--f3:url(b/bib-3-nacht.webp);--l1:url(b/bib-1-nacht-l.webp);--l2:url(b/bib-2-nacht-l.webp);--l3:url(b/bib-3-nacht-l.webp);--sl:url(b/bib-seil-nacht.webp);--tk:#f4f1ea;--tk2:#c9d0df;--pa:#c4bfb6;--ti:#120e0a;--bt:56%;--bl:.4;--bc:.82;--kn:rgb(16 23 42/.86);--ki:#f4f1ea}:root:not([data-theme=light]) .bib.bib[data-jahr=bad]{--g1:url(b/bib-bad-nacht.webp)}:root:not([data-theme=light]) .bib.bib[data-jahr=winter]{--g1:url(b/bib-winter-nacht.webp)}:root:not([data-theme=light]) .bib.bib[data-jahr=winter][data-fest]{--g1:url(b/bib-advent-nacht.webp)}}
+:root[data-theme=dark] .bib.bib{--g1:url(b/bib-sommer-nacht.webp);--f1:url(b/bib-1-nacht.webp);--f2:url(b/bib-2-nacht.webp);--f3:url(b/bib-3-nacht.webp);--l1:url(b/bib-1-nacht-l.webp);--l2:url(b/bib-2-nacht-l.webp);--l3:url(b/bib-3-nacht-l.webp);--sl:url(b/bib-seil-nacht.webp);--tk:#f4f1ea;--tk2:#c9d0df;--pa:#c4bfb6;--ti:#120e0a;--bt:56%;--bl:.4;--bc:.82;--kn:rgb(16 23 42/.86);--ki:#f4f1ea}
+:root[data-theme=dark] .bib.bib[data-jahr=bad]{--g1:url(b/bib-bad-nacht.webp)}
+:root[data-theme=dark] .bib.bib[data-jahr=winter]{--g1:url(b/bib-winter-nacht.webp)}:root[data-theme=dark] .bib.bib[data-jahr=winter][data-fest]{--g1:url(b/bib-advent-nacht.webp)}
+.bib-bg{position:absolute;z-index:-1;inset:-1px -5%;background:var(--g1) 50% 100%/max(100%,1010px) auto no-repeat;transform:translateX(calc(var(--px,0)*1px));pointer-events:none}
+/* Hallenbad: Schleier hinter der Überschrift, die Decke ist dort mittelgrau */
+.bib[data-jahr=bad] .bib-bg::after{content:"";position:absolute;inset:0 0 auto;height:112px;background:linear-gradient(light-dark(rgb(250 250 246/.46),rgb(4 14 28/.42)),transparent)}
+.bib header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:20px 22px 0 24px}
+.bib h2{margin:0;font:900 clamp(23px,2.5vw,30px)/1.08 var(--f);font-stretch:120%;letter-spacing:-.035em;color:var(--tk)}
+.bib-n{display:flex;gap:8px}.bib.kurz .bib-n{display:none}
+.bib-n button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--kn);color:var(--ki);cursor:pointer;transition:opacity .2s}.bib-n button:first-child .ic{transform:scaleX(-1)}.bib-n button:disabled{opacity:.42;cursor:default}.bib-n button:focus-visible,.bib-a:focus-visible{outline:3px solid var(--tk);outline-offset:3px}
+/* Leine und Nummern */
+.bib-w{position:relative;margin-top:14px;--m:calc(100cqw/264/var(--k));--k:3.42}
+.bib-r{position:absolute;left:0;right:0;top:calc(11*var(--m));height:calc(8*var(--m));background:var(--sl) 0 0/calc(12*var(--m)) 100% repeat-x;pointer-events:none}
+.bib-s{position:relative;display:flex;justify-content:flex-start;margin:0;padding:0 8px 10px;list-style:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bib-s::-webkit-scrollbar{display:none}
+.bib.kurz .bib-s{justify-content:center}
+.bib-s li{flex:none;scroll-snap-align:start}
+.bib-b{position:relative;display:block;width:calc(264*var(--m));height:calc(232*var(--m));padding:0;border:0;background:none;color:var(--ti);font:inherit;text-align:center;cursor:pointer;transform-origin:50% calc(15*var(--m));-webkit-tap-highlight-color:transparent;transition:scale .28s cubic-bezier(.2,1.5,.4,1)}
+.bib-b:focus-visible{outline:none}.bib-b:focus-visible .bib-p{outline:4px solid var(--tk);outline-offset:4px}
+.bib-b:active{scale:1.035}@media (hover:hover){.bib-b:hover{scale:1.025}}
+.bib-q{position:absolute;inset:0;display:block;transform-origin:50% calc(15*var(--m));transform:skewX(calc(var(--sw,0)*1deg))}
+.bib-p{position:absolute;left:calc(14*var(--m));top:calc(36*var(--m));width:calc(236*var(--m));height:calc(184*var(--m));border-radius:calc(5.5*var(--m));background:var(--l1) 0 0/100% 100% no-repeat,var(--pa);overflow:hidden;display:grid;grid-template-rows:calc(36*var(--m)) calc(73*var(--m)) calc(40*var(--m)) minmax(0,1fr);box-shadow:inset 0 calc(-5*var(--m)) 0 var(--bd);--bd:color-mix(in srgb,var(--tc) var(--bt,76%),#0a0a10)}
+.bib-f{position:absolute;inset:0;background:var(--f1) 0 0/100% 100%;pointer-events:none}.bib-b.v2 .bib-f{background-image:var(--f2)}.bib-b.v3 .bib-f{background-image:var(--f3)}.bib-b.v2 .bib-p{background-image:var(--l2)}.bib-b.v3 .bib-p{background-image:var(--l3)}
+/* Bandfarbe: jede Trainingsart gleich dunkel, damit Weiß darauf überall gleich gut steht */
+@supports (color:oklch(from red min(l,.4) calc(c*.9) h)){.bib-p{--bd:oklch(from var(--tc) min(l,var(--bl,.47)) calc(c*var(--bc,1)) h)}}
+.bib-k{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 calc(33*var(--m)) 0 calc(30*var(--m));background:var(--bd);color:#fff;font:800 clamp(14px,calc(14.4*var(--m)),19px)/1 var(--f);letter-spacing:-.01em;white-space:nowrap}.bib-k>*{line-height:1.3}
+.bib-k b{font-weight:860;font-stretch:112%;min-width:0;overflow:hidden;text-overflow:ellipsis}.bib-k.eng b{font-stretch:92%;letter-spacing:-.02em}.bib-k time{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.bib-z{align-self:center;translate:0 calc(-1.5*var(--m));padding:0 calc(14*var(--m));font:900 calc(var(--z)*var(--m))/.86 var(--f);font-stretch:113%;letter-spacing:-.05em;font-variant-numeric:lining-nums;white-space:nowrap;color:var(--ti)}
+.bib-z small{font-size:.27em;font-weight:850;font-stretch:112%;letter-spacing:-.02em;margin-left:.22em}
+.bib-b.rk .bib-z{text-align:left;padding-left:calc(17*var(--m))}
+.bib-w3{display:flex;align-items:flex-start;margin:0 calc(10*var(--m));padding-top:calc(6*var(--m));border-top:max(1.5px,calc(1.3*var(--m))) solid var(--ti)}.bib-w3:empty{border-color:transparent}
+.bib-w3>span{flex:1 1 auto;min-width:0;padding:0 calc(3*var(--m))}.bib-w3>span+span{border-left:max(1px,calc(.8*var(--m))) solid color-mix(in srgb,var(--ti) 34%,transparent)}
+.bib-w3 b{display:block;font:880 calc(20*var(--m))/1 var(--f);font-stretch:104%;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}.bib-w3 i{display:block;margin-top:calc(2.5*var(--m));font:640 max(13px,calc(11.2*var(--m)))/1.1 var(--f);font-style:normal;white-space:nowrap}
+.bib-t{align-self:center;margin:0 calc(37*var(--m)) calc(3*var(--m));font:640 max(13px,calc(11.6*var(--m)))/1.25 var(--f);color:color-mix(in srgb,var(--ti) 88%,var(--pa));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bib-t b{font-weight:820;color:var(--ti)}
+/* Goldsiegel für Rekorde */
+.bib-g{position:absolute;right:calc(23*var(--m));top:calc(79*var(--m));width:calc(58*var(--m));height:calc(58*var(--m));overflow:visible;rotate:-9deg;filter:none}
+.bib-g path:first-child{fill:url(#bib-gold)}.bib-g circle{fill:url(#bib-gold2);stroke:#8a5a0c;stroke-width:.55}.bib-g .s{fill:#8f5f0d}
+/* Wind: jede Nummer weht für sich um die Leine */
+@media (prefers-reduced-motion:no-preference){.bib.weht .bib-b{animation:bib-wind 7.5s ease-in-out infinite;animation-delay:calc(var(--i)*.42s)}.bib.vor .bib-s li{opacity:0}
+@keyframes bib-wind{0%,100%{transform:perspective(1100px) rotateX(0)}16%{transform:perspective(1100px) rotateX(-3.2deg)}31%{transform:perspective(1100px) rotateX(1.4deg)}48%{transform:perspective(1100px) rotateX(-1.7deg)}66%{transform:perspective(1100px) rotateX(.7deg)}82%{transform:perspective(1100px) rotateX(-.8deg)}}}
+.bib-a{display:inline-flex;align-items:center;gap:9px;min-height:46px;margin:132px 0 22px 22px;padding:0 20px 0 15px;border-radius:23px;background:var(--kn);color:var(--ki);font:750 15.5px/1.15 var(--f);text-decoration:none}.bib-a .ic{width:19px;height:19px;flex:none}.bib-a:active{transform:scale(.97)}
+@container bib (max-width:980px){.bib-w{--k:2.6}}
+@container bib (max-width:680px){.bib-w{--k:1.9}}
+@container bib (max-width:340px){.bib-ei{display:none}}
+@container bib (max-width:540px){.bib header{padding:18px 18px 0}.bib h2{font-size:24px}.bib-n{display:none}.bib-w{--k:1.17;margin-top:10px}.bib-a{margin:88px 0 16px 16px}.bib-bg{inset:-1px -8%;background-size:860px auto;background-position:69% 100%}}

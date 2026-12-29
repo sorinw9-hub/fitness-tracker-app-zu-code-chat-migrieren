@@ -1,0 +1,5 @@
+// Startnummern fotografieren: w=Wartezeit, sl=Schieben in px, tipp=Nr
+module.exports = async (p, { out, name, f }) => { await p.evaluate(() => { window.__stage && __stage.hold(true); const r = document.querySelector('.bib').getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 10, behavior: 'instant' }); }); await p.waitForTimeout(+(f.w || 4500));
+  if (f.sl) { await p.evaluate(v => document.querySelector('.bib-s').scrollBy({ left: v, behavior: 'instant' }), +f.sl); await p.waitForTimeout(+(f.w2 || 250)); }
+  const b = await (await p.$('.bib')).boundingBox(); await p.screenshot({ path: `${out}/${name}.png`, clip: { x: Math.max(0, b.x - 8), y: Math.max(0, b.y - 8), width: b.width + 16, height: b.height + 16 } });
+  console.log('   ', name, Math.round(b.width) + '×' + Math.round(b.height), await p.evaluate(() => { const L = [...document.querySelectorAll('.bib-b')]; return L.length + ' Nummern | ' + L[0].getAttribute('aria-label') + ' | breit: ' + L.filter(e => e.querySelector('.bib-z').scrollWidth > e.querySelector('.bib-z').clientWidth + 1).length; })); };

@@ -1,0 +1,2 @@
+// klickt der Reihe nach Selektoren (k=a;b;c), wartet, schneidet sel aus
+module.exports = async (p, { out, name, f }) => { await p.waitForTimeout(1500); for (const k of (f.k || '').split(';').filter(Boolean)) { await p.evaluate(s => document.querySelector(s).click(), k.replace(/§/g, '=')); await p.waitForTimeout(700); } const e = p.locator(f.sel || '.page').first(); await e.scrollIntoViewIfNeeded(); await p.waitForTimeout(+(f.w || 3000)); await e.screenshot({ path: `${out}/${name}.png` }); };

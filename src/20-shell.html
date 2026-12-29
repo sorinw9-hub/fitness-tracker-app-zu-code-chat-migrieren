@@ -1,0 +1,31 @@
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><linearGradient id="plv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".07" stop-color="#fff" stop-opacity=".12"/><stop offset=".34" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-opacity=".06"/><stop offset="1" stop-opacity=".42"/></linearGradient><linearGradient id="plh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-opacity=".40"/><stop offset=".08" stop-opacity=".10"/><stop offset=".16" stop-color="#fff" stop-opacity=".16"/><stop offset=".27" stop-color="#fff" stop-opacity=".40"/><stop offset=".40" stop-color="#fff" stop-opacity=".10"/><stop offset=".56" stop-opacity="0"/><stop offset=".84" stop-opacity=".30"/><stop offset=".94" stop-opacity=".42"/><stop offset="1" stop-opacity=".30"/></linearGradient><linearGradient id="plr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".14" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-opacity="0"/><stop offset="1" stop-opacity=".34"/></linearGradient><radialGradient id="psh"><stop offset=".55" stop-opacity=".42"/><stop offset=".80" stop-opacity=".22"/><stop offset="1" stop-opacity="0"/></radialGradient><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f949b"/><stop offset=".2" stop-color="#f7f8f9"/><stop offset=".46" stop-color="#b4b8be"/><stop offset=".78" stop-color="#63676e"/><stop offset="1" stop-color="#8b9097"/></linearGradient></defs></svg>
+<aside class="side" aria-label="Navigation">
+  <a class="brand" href="#heute" aria-label="Trainingslog, Heute"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset=".5" stop-color="#dd1b24"/><stop offset="1" stop-color="#a90f17"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset="1" stop-color="#7b7f86"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#lg1)"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/><circle cx="24" cy="24" r="17.8" fill="none" stroke="#fff" stroke-opacity=".28"/><path d="M12 13.6a16 16 0 0 1 7-4.6M36 34.4a16 16 0 0 1-7 4.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="7.6" fill="url(#lg2)"/><circle cx="24" cy="24" r="3.5" fill="#0d0d0e"/></svg>Trainingslog</a>
+  <nav class="nav" id="tabs"></nav>
+  <div class="side-foot"><div class="sync wait" id="sync" role="status" aria-live="polite"><i></i><span>Verbinde …</span></div></div>
+</aside>
+<div class="wrap">
+  <header class="topbar">
+    <span class="vh-only" id="tb-title">Trainingslog</span>
+    <div class="sync wait" id="sync2" aria-hidden="true"><i></i><span></span></div>
+    <a class="icon-btn" href="#einstellungen" id="tb-set" aria-label="Einstellungen"></a>
+  </header>
+  <div id="banner"></div>
+  <main id="view" aria-live="polite"></main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
+<button type="button" class="fab" id="fab" aria-label="Neues Training erfassen"></button>
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" data-act="close"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+    <div class="sh-head" id="sh-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schließen" id="sh-x"></button><i class="sh-plate" id="sh-plate"></i><div class="sh-tt"><h2 id="sh-title">Neues Training</h2><span class="sh-name" id="sh-name"></span></div><button type="button" class="btn sm" data-act="save">Speichern</button></div>
+    <div class="sh-body" id="sh-body"></div>
+    <div id="tmr" class="tmr" role="group" aria-label="Pausentimer" hidden><button type="button" class="tmr-s" data-act="tmr-add" data-v="-15" aria-label="15 Sekunden weniger">−15</button><button type="button" class="tmr-r" data-act="timer-off" aria-label="Pausentimer beenden"><svg viewBox="0 0 138 138" aria-hidden="true"><circle cx="69" cy="69" r="62"/><circle cx="69" cy="69" r="62" pathLength="1" stroke-dasharray="1" id="tmr-c"/></svg><b id="tmr-t"></b><span>Beenden</span></button><button type="button" class="tmr-s" data-act="tmr-add" data-v="15" aria-label="15 Sekunden mehr">+15</button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<script type="text/plain" id="ah-worker">

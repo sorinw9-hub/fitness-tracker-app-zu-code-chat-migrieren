@@ -1,0 +1,88 @@
+/* ---------- Trainingsbuch auf der Verlauf-Seite: Leineneinband, Drahtbindung, liniertes Papier (nachts schwarzes Papier mit heller Tinte), Stempel, Register ---------- */
+:root{--b-draht:url(b/lb-draht-tag.webp);--b-tinte:url(b/lb-tinte-tag.webp);--b-blatt:url(b/lb-papier-tag.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--b-draht:url(b/lb-draht-nacht.webp);--b-tinte:url(b/lb-tinte-nacht.webp);--b-blatt:url(b/lb-papier-nacht.webp)}}
+:root[data-theme=dark]{--b-draht:url(b/lb-draht-nacht.webp);--b-tinte:url(b/lb-tinte-nacht.webp);--b-blatt:url(b/lb-papier-nacht.webp)}
+.lbuch{--pa:light-dark(#f6eedd,#1d1a18);--pt:light-dark(#1d1611,#f5eee2);--pt2:light-dark(#5b4a38,#bdb0a0);--ln:light-dark(rgb(48 88 140/.25),rgb(222 198 158/.16));--rot:light-dark(#b4231b,#ff7466);
+--dw:64px;--pl:52px;--pr:26px;--cd:52px;--cs:44px;--ink:var(--pt);--ink2:var(--pt2);--ink3:var(--pt2);--line:var(--ln);
+display:grid;grid-template-columns:minmax(0,1fr) 48px;margin:4px 0 26px;color:var(--pt)}
+.lbuch.solo,.lbuch.leer{grid-template-columns:minmax(0,1fr)}
+/* Einband */
+.lb-c{position:relative;z-index:1;min-width:0;display:grid;gap:15px;padding:13px 13px 15px calc(var(--dw)*.386 - 10px);border-radius:9px 15px 15px 9px;background:linear-gradient(90deg,rgb(0 0 0/.34),transparent 16px),linear-gradient(168deg,light-dark(rgb(255 214 190/.20),rgb(255 176 104/.20)),transparent 34%,rgb(0 0 0/.20)),url(b/lb-leinen.webp) 0 0/60px,light-dark(#7d211a,#4a1510);box-shadow:inset 0 1px 0 rgb(255 255 255/.20),inset 0 -2px 2px rgb(0 0 0/.34),0 2px 3px rgb(0 0 0/.26),0 26px 44px -18px light-dark(rgb(74 34 20/.52),rgb(0 0 0/.85))}
+.lb-c .more{padding:4px 0 6px;text-align:center}.page .lb-c .more .btn{background:var(--pa);color:var(--pt);border-color:transparent}
+/* Blatt: Kanten der Blätter darunter, unten rechts leicht angehoben */
+.lb-s{position:relative;container:lb/inline-size;min-width:0;padding:24px var(--pr) 22px var(--pl);background:linear-gradient(90deg,rgb(60 34 10/.13),transparent 40px),linear-gradient(148deg,light-dark(rgb(255 255 255/.55),rgb(255 190 120/.085)),transparent 420px),var(--b-blatt) 0 0/320px,var(--pa);border-radius:2px 8px 8px 2px;scroll-margin-top:calc(16px + env(safe-area-inset-top,0px));
+--e1:light-dark(#d9cdb2,#0f0d0c);--e2:light-dark(#fbf5e7,#2b2623);box-shadow:1px 1px 0 var(--e1),2px 2px 0 var(--e2),3px 3px 0 var(--e1),4px 4px 0 var(--e2),5px 5px 0 var(--e1),7px 11px 16px -2px rgb(0 0 0/.44)}
+.lb-s::before{content:"";position:absolute;z-index:3;pointer-events:none;left:calc(var(--dw)*-.386);top:15px;bottom:15px;width:var(--dw);background:var(--b-draht) 0 0/var(--dw) calc(var(--dw)*.4375) no-repeat;background-repeat:no-repeat round}
+/* rote Randlinie zwischen Datum und Eintrag */
+.lb-s::after{content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:calc(var(--pl) + var(--cd) + 5px);width:2px;border-inline:1px solid color-mix(in srgb,var(--rot) 62%,transparent);opacity:.8}
+.lbuch header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin:0 0 12px;padding-left:calc(var(--cd) + 19px)}
+.lbuch .mh{display:block;margin:0;font:900 clamp(27px,5.2cqw,40px)/1 var(--f);font-stretch:124%;letter-spacing:-.045em;white-space:normal}.lbuch .mh span{font-weight:560;font-stretch:106%;color:var(--pt2)}
+.lb-n{font:600 16px/1.2 var(--f);color:var(--pt2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-th{display:none}
+/* Zeilen */
+.lbuch .list{border-bottom:1px solid var(--ln)}.lbuch .list li:first-child .row{border-top:1px solid var(--ln)}
+.lbuch .row{gap:14px;padding:8px 0;min-height:64px;border-top-color:var(--ln);border-radius:0;transition:background-color .2s}
+.lbuch .dd{width:var(--cd);margin-right:5px}.lbuch .dd b{font-size:25px}.lbuch .dd.w{opacity:0}
+.lbuch .rm{position:relative;grid-template-columns:minmax(0,1fr)}.lbuch .rm b{font-size:17.5px}.lbuch .rm .lb-d,.lb-k{display:none}
+.lbuch .row:not(:hover,:focus-visible) mark,.lbuch mark{background:light-dark(#ffe26a,#ffd34d);color:#1d1611;border-radius:3px;padding:0 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (hover:hover){.lbuch .row:hover{background:linear-gradient(90deg,transparent calc(var(--cd) + 6px),light-dark(rgb(255 214 74/.34),rgb(255 206 120/.11)) calc(var(--cd) + 8px) 98%,transparent)}.lbuch .row:hover .lb-st{transform:rotate(0) scale(1.06)}}
+.lbuch .row:active .lb-st{transform:rotate(var(--w)) scale(.88)}
+.lbuch .row:focus-visible{outline-offset:-2px}
+/* Stempel der Trainingsart: zwei Ringe, Zeichen, stellenweise fehlt Farbe */
+.lb-st{--c:light-dark(color-mix(in oklab,var(--tc) 88%,#1d1611),color-mix(in oklab,var(--tc) 86%,#fff));position:relative;display:grid;place-items:center;flex:none;width:var(--cs);height:var(--cs);border-radius:50%;color:var(--c);border:2.6px solid;box-shadow:inset 0 0 0 1.8px var(--pa),inset 0 0 0 3px;transform:rotate(var(--w));transition:transform .45s var(--spring)}
+.lb-st .ic{width:57%;height:57%}
+.lb-st::after,.lb-pr::after{content:"";position:absolute;inset:-4px;background:var(--b-tinte) calc(var(--i,3)*37px) calc(var(--i,3)*-53px)/88px;pointer-events:none}
+/* Stempel „Bestleistung“ */
+.lb-pr{position:relative;justify-self:start;display:inline-flex;align-items:baseline;gap:7px;margin:5px 0 2px;padding:3px 9px 3px;border:2.2px solid;border-radius:6px;box-shadow:inset 0 0 0 1.6px var(--pa),inset 0 0 0 2.5px;color:var(--rot);transform:rotate(calc(var(--w)*.34));white-space:nowrap}
+.lbuch .lb-pr b{font:860 14px/1.25 var(--f);font-stretch:112%;letter-spacing:-.005em}.lb-pr span{font:700 14px/1.25 var(--f);font-variant-numeric:tabular-nums}
+/* Wochenzeile */
+.lb-w{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding-left:calc(var(--cd) + 19px);border-top:1.6px solid light-dark(rgb(29 22 17/.42),rgb(245 238 226/.34));font:600 15px/1.2 var(--f);color:var(--pt2);background:linear-gradient(90deg,transparent calc(var(--cd) + 8px),light-dark(rgb(48 88 140/.055),rgb(222 198 158/.05)) 0)}
+.lbuch .list li:first-child.lb-w{border-top-width:1.6px}.lb-w>b{font-weight:820;color:var(--pt);white-space:nowrap}.lb-w .z{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lb-w .g{margin-left:auto;display:flex;align-items:center;gap:11px;flex:none;font-variant-numeric:tabular-nums}.lb-w .g>span{position:relative;white-space:nowrap}.lb-w .g b{color:var(--pt);font-weight:820}
+.lbuch .kt-t{width:auto;height:21px}.lbuch .kt-t>path{stroke:color-mix(in srgb,var(--pt) 22%,transparent)}.lbuch .kt-t g{stroke:var(--pt);stroke-width:2.5}
+.lb-pr::after{opacity:.55}
+.lb-w .g>span>svg{position:absolute;right:-7px;top:-11px;width:34px;height:28px;overflow:visible;fill:none;stroke:light-dark(#1f7a3d,#5fdc88);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.lb-w.ok .g{padding-right:39px}.lb-w.ok .g>span>svg{right:-41px}
+/* Summe */
+.lb-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:4px 0 0;padding:11px 0 0 calc(var(--cd) + 19px);border-top:3px double light-dark(rgb(29 22 17/.55),rgb(245 238 226/.5));font:820 17px/1.25 var(--f);font-stretch:106%;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.lb-f .lb-k{display:block;order:3;font-weight:720;font-stretch:100%;white-space:nowrap}.lb-f .lb-k:empty{display:none}.lb-f i{font-style:normal}.lb-f i+i{margin-left:12px}.lb-f .s{flex:1 0 auto}.lb-f .lb-k.e{order:1;font-weight:820}.lb-f::before{content:"";order:2;flex:0 0 100%}
+/* breites Blatt: Spalten wie im Kassenbuch */
+@container lb (min-width:700px){
+.lb-th,.lbuch .row,.lb-f{display:grid;grid-template-columns:var(--cd) var(--cs) minmax(0,1fr) 74px 82px 58px 126px;gap:0 14px;align-items:center}
+.lb-th{padding:0 0 7px;font:640 14px/1.2 var(--f);color:var(--rot)}.lb-th span:nth-child(1){text-align:center}.lb-th span:nth-child(n+4){text-align:right}
+.lbuch .dd{margin:0}.lbuch .rm .lb-l{display:none}.lbuch .rm .lb-d,.lbuch .lb-k{display:block}.lbuch .row.pr .lb-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}.lbuch .row .rv{display:none}
+.lb-k{text-align:right;font:620 16.5px/1.2 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pt)}.lb-k.e{font:840 18.5px/1.2 var(--f);font-stretch:110%;letter-spacing:-.03em}
+.lb-pr{position:absolute;right:2px;top:50%;margin:0;transform:translateY(-50%) rotate(var(--w));display:grid;justify-items:center;gap:0;padding:4px 10px}.lb-pr b{font-size:14px}.row.pr .muted,.lbuch .row.pr .rm>b{padding-right:136px}.lbuch .row.pr .rm>b{white-space:normal;line-height:1.22}
+.lb-f{padding-left:0;align-items:baseline}.lb-f::before{display:none}.lb-f .s{grid-column:3;grid-row:1}.lb-f .lb-k:nth-child(2){grid-column:4}.lb-f .lb-k:nth-child(3){grid-column:5}.lb-f .lb-k:nth-child(4){grid-column:6}.lb-f .lb-k.e{grid-column:7}.lb-f .lb-k,.lb-f .lb-k:empty{display:block;grid-row:1;font-weight:800}.lb-f i{display:block}.lb-f i+i{margin:2px 0 0}.lb-f .lb-k.e{font-size:17px;letter-spacing:-.02em}
+}
+@container lb (max-width:460px){.lb-w .z{display:none}.lbuch .row{gap:11px}.lbuch .row .rv{max-width:44%}.lbuch .row.pr .rv{align-self:start;margin-top:3px}.lb-pr{padding:2px 7px}}
+/* Slide Over, 320 px: Ergebnis unter den Eintrag */
+@container lb (max-width:270px){.lb-w .kt-t{display:none}.lbuch .mh{font-size:21px}.lb-n{font-size:15px}
+.lbuch .row{display:grid;grid-template-columns:var(--cd) var(--cs) minmax(0,1fr);gap:1px 10px}.lbuch .row>*{grid-row:1/3}.lbuch .row>.rm{grid-row:1;align-self:end}.lbuch .row>.rv{grid-row:2;grid-column:3;max-width:none;justify-self:start;align-self:start;text-align:left}.lbuch .row>.rm:only-of-type{align-self:center}
+.lb-pr{display:grid;gap:0;justify-items:center}.page .lb-0 .btn{font-size:15px;padding-inline:12px}}
+/* Register: rechts am Buch, läuft beim Lesen mit */
+.lb-r{position:relative;margin:26px 0 30px -3px}
+.lb-r>div{position:sticky;top:calc(18px + env(safe-area-inset-top,0px));display:grid;gap:5px;max-height:calc(100svh - 40px);overflow:hidden auto;scrollbar-width:none;padding:0 6px 10px 0}.lb-r>div::-webkit-scrollbar{display:none}
+.lb-r span{font:680 14px/1 var(--f);color:var(--ink3);padding:9px 0 3px 7px;color:light-dark(#5b4a38,#bdb0a0)}
+.lb-r button{width:44px;min-height:52px;padding:0;border:0;border-radius:0 11px 11px 0;cursor:pointer;font:760 15px/1 var(--f);font-stretch:96%;color:var(--pt);background:linear-gradient(90deg,rgb(0 0 0/.30),transparent 9px),var(--b-blatt) 0 0/320px,var(--pa);box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.14)),0 1px 0 var(--e,rgb(0 0 0/.22)),2px 5px 9px -2px rgb(0 0 0/.42);transition:width .3s var(--spring),background-color .2s,color .2s}
+.lb-r button[aria-current=true]{width:50px;color:#fff;background:linear-gradient(90deg,rgb(0 0 0/.36),transparent 9px),#c4251d}.lb-r button:active{width:47px}
+@media (max-width:1023px){.lb-r>div{top:calc(76px + env(safe-area-inset-top,0px));max-height:calc(100svh - 190px)}}
+@media (max-width:760px){
+.lbuch{--dw:46px;--pl:36px;--pr:12px;--cd:38px;--cs:38px;grid-template-columns:minmax(0,1fr);margin-inline:-9px}
+.lb-r{order:-1;margin:0 0 -3px;overflow-x:auto;scrollbar-width:none}.lb-r::-webkit-scrollbar{display:none}
+.lb-r>div{position:static;display:flex;align-items:end;gap:5px;max-height:none;overflow:visible;padding:8px 22px 0 30px;width:max-content}.lb-r span{padding:0 2px 14px 6px}
+.lb-r button{width:auto;min-width:54px;min-height:44px;padding:0 12px;border-radius:11px 11px 0 0;background:linear-gradient(0deg,rgb(0 0 0/.28),transparent 9px),var(--b-blatt) 0 0/320px,var(--pa);box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.16)),1px 2px 6px rgb(0 0 0/.3)}.lb-r button[aria-current=true]{width:auto;min-height:49px;background:linear-gradient(0deg,rgb(0 0 0/.34),transparent 9px),#c4251d}.lb-r button:active{width:auto}
+.lb-c{padding:9px 9px 11px calc(var(--dw)*.386 - 8px)}.lb-s{padding-top:19px;padding-bottom:17px}
+.lbuch .dd{margin-right:1px}.lbuch .dd b{font-size:22px}.lbuch header,.lb-w,.lb-f{padding-left:calc(var(--cd) + 13px)}.lb-s::after{left:calc(var(--pl) + var(--cd) + 3px)}
+}
+.lb-0{display:grid;justify-items:start;gap:10px;padding:14px 0 26px calc(var(--cd) + 19px)}.lb-0 p{margin:0;font-size:17px;color:var(--pt2)}.page .lb-0 .btn{margin-top:6px}
+/* Auftritt: gestempelt, abgehakt */
+.lb-s.play .lb-st{animation:lb-st .34s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(min(var(--i),16)*48ms + .10s)}
+.lb-s.play .lb-pr{animation:lb-pr .40s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(min(var(--n,6),16)*60ms + .55s)}
+.lb-s.play .kt-t g path{animation:kt-st .22s both;animation-delay:calc(.35s + var(--i)*.05s)}
+.lb-s.play .lb-w svg path[pathLength]{stroke-dasharray:1 2;animation:lb-ok .36s .9s var(--soft) both}
+.lb-s.hold :is(.lb-st,.lb-pr,.kt-t g path,.lb-w svg path){animation-play-state:paused}
+@keyframes lb-st{from{opacity:0;transform:rotate(calc(var(--w) - 16deg)) scale(1.75)}60%{opacity:1}}
+@keyframes lb-pr{from{opacity:0;scale:2}55%{opacity:1;scale:.95}}
+@keyframes lb-ok{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.lbuch *,.lbuch *::after{animation:none!important;transition:none!important}}
+#card-alist{margin-top:34px}
